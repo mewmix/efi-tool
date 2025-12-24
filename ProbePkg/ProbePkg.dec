@@ -1,0 +1,8 @@
+[Defines]
+  DEC_SPECIFICATION              = 0x00010005
+  PACKAGE_NAME                   = ProbePkg
+  PACKAGE_GUID                   = 9c5e4e60-7b34-4a8b-9d9e-1d5d8d4f4e5a
+  PACKAGE_VERSION                = 0.1
+
+[Includes]
+  Include
