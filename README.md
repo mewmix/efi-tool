@@ -19,7 +19,13 @@ formatter script to prep drives in batch.
 2. Run the setup script (see `setup_edk2.ps1`):
    - It clones EDK2, initializes submodules, and adds `ProbePkg`.
 
-3. Open a "Developer Command Prompt" for Visual Studio, then build:
+3. Build with the helper script (recommended):
+
+```powershell
+build_probe.cmd
+```
+
+4. Or build manually from a "Developer Command Prompt" for Visual Studio:
 
 ```powershell
 cd edk2
@@ -27,7 +33,7 @@ edksetup.bat Rebuild
 build -p ProbePkg/ProbePkg.dsc -a X64 -b RELEASE
 ```
 
-4. Output binary:
+5. Output binary:
 
 ```
 edk2\Build\ProbePkg\RELEASE_VS2019\X64\ProbeLogger.efi
@@ -95,3 +101,7 @@ python3 host/formatter.py --disk /dev/sdX --profile P0 --execute
 
 - `ProbeLogger` sleeps 5 seconds, then cold-resets the machine.
 - If your USB stack is slow, increase the stall delay in `ProbeLogger.c`.
+
+## Tested
+
+- Built with VS 2022 on Windows; UEFI app runs and logs to USB as expected.
